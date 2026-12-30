@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Promedio</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 420px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 24px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #198754;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #146c43;
+        }
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        .ok {
+            background-color: #dff5e1;
+            color: #146c43;
+        }
+        .bad {
+            background-color: #fde2e1;
+            color: #b02a37;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Calculadora de Promedio</h1>
+
+        <label>Nombre del estudiante</label>
+        <input type="text" id="nombre" placeholder="Ej: Ana Pérez">
+
+        <label>Nota 1</label>
+        <input type="number" id="nota1" placeholder="0 - 100">
+
+        <label>Nota 2</label>
+        <input type="number" id="nota2" placeholder="0 - 100">
+
+        <label>Nota 3</label>
+        <input type="number" id="nota3" placeholder="0 - 100">
+
+        <button onclick="calcular()">Calcular promedio</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcular() {
+            const nombre = document.getElementById("nombre").value.trim() || "Estudiante";
+            const n1 = parseFloat(document.getElementById("nota1").value);
+            const n2 = parseFloat(document.getElementById("nota2").value);
+            const n3 = parseFloat(document.getElementById("nota3").value);
+            const resultado = document.getElementById("resultado");
+
+            if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+                mostrar("Escribe las 3 notas con números", false);
+                return;
+            }
+
+            const notas = [n1, n2, n3];
+
+            for (let nota of notas) {
+                if (nota < 0 || nota > 100) {
+                    mostrar("Cada nota debe estar entre 0 y 100", false);
+                    return;
+                }
+            }
+
+            const promedio = (n1 + n2 + n3) / 3;
+            const estado = promedio >= 70 ? "Aprobado" : "Reprobado";
+            let letra = "F";
+
+            if (promedio >= 90) letra = "A";
+            else if (promedio >= 80) letra = "B";
+            else if (promedio >= 70) letra = "C";
+
+            mostrar(
+                `${nombre}: promedio ${promedio.toFixed(1)} · ${estado} · Nota: ${letra}`,
+                promedio >= 70
+            );
+        }
+
+        function mostrar(texto, aprobado) {
+            const resultado = document.getElementById("resultado");
+            resultado.textContent = texto;
+            resultado.className = aprobado ? "ok" : "bad";
+            resultado.style.display = "block";
+        }
+    </script>
+</body>
+</html>
